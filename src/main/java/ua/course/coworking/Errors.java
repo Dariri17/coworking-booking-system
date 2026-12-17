@@ -1,0 +1,3 @@
+package ua.course.coworking;
+import org.springframework.web.bind.annotation.*; import org.springframework.web.server.ResponseStatusException; import org.springframework.http.*; import org.springframework.dao.DataIntegrityViolationException; import java.util.Map;
+@RestControllerAdvice public class Errors { @ExceptionHandler(ResponseStatusException.class) ResponseEntity<?> status(ResponseStatusException e){return ResponseEntity.status(e.getStatusCode()).body(Map.of("status",e.getStatusCode().value(),"message",e.getReason()));} @ExceptionHandler({DataIntegrityViolationException.class,jakarta.persistence.PersistenceException.class}) ResponseEntity<?> conflict(Exception e){return ResponseEntity.status(409).body(Map.of("status",409,"message","Data conflict"));} }

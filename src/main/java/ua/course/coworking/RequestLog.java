@@ -1,0 +1,3 @@
+package ua.course.coworking;
+import org.springframework.stereotype.Component; import org.springframework.web.filter.OncePerRequestFilter; import jakarta.servlet.*; import jakarta.servlet.http.*; import java.io.IOException; import org.slf4j.*;
+@Component @org.springframework.core.annotation.Order(-101) public class RequestLog extends OncePerRequestFilter { private static final Logger log=LoggerFactory.getLogger(RequestLog.class); protected void doFilterInternal(HttpServletRequest q,HttpServletResponse r,FilterChain c)throws ServletException,IOException{try{c.doFilter(q,r);}finally{log.info("{} {} -> {}",q.getMethod(),q.getRequestURI(),r.getStatus());}} }
